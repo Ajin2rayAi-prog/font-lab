@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمایشگاه فونت — ۶۵ فونت، کنار هم</title>
+
+<!-- همهٔ فونت‌ها محلی‌اند (پوشهٔ f). ساختهٔ fetch.py -->
+<link rel="stylesheet" href="fonts.css">
+
+<style>
+:root{
+  --paper:#f7f5f0; --ink:#17160f; --ink2:#5f5c51; --line:#dcd8cb;
+  --card:#fffdf8; --chip:#ece8dc; --pick:#c8541f; --good:#1a7346;
+  --sz:44px;
+}
+html[data-theme="dark"]{
+  --paper:#0b0b0d; --ink:#f2f0ea; --ink2:#98958b; --line:#26262b;
+  --card:#111114; --chip:#1a1a20; --pick:#ff8a5c; --good:#4ade80;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);line-height:1.8;
+     font-family:'Vazirmatn',system-ui,Tahoma,sans-serif;
+     -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+
+/* ── سربرگ و نوار ابزار ─────────────────────────────────── */
+.top{position:sticky;top:0;z-index:9;background:var(--paper);
+     border-bottom:1px solid var(--line)}
+.ttl{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-top:20px}
+.ttl h1{font-size:1.55rem;font-weight:800;line-height:1.4;letter-spacing:-.4px}
+.ttl em{font-style:normal;color:var(--ink2);font-size:.82rem}
+.lead{color:var(--ink2);font-size:.88rem;max-width:78ch;margin:4px 0 12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-bottom:12px}
+.bar>label{color:var(--ink2);font-size:.8rem}
+.fld{background:var(--card);border:1px solid var(--line);border-radius:7px;
+     padding:6px 10px;font-size:.85rem;min-width:0}
+.fld:focus{outline:none;border-color:var(--ink2)}
+#q{width:150px} #free{flex:1;min-width:190px}
+input[type=range]{accent-color:var(--pick);width:130px}
+.gbtn{background:var(--card);border:1px solid var(--line);border-radius:7px;
+      padding:5px 11px;font-size:.82rem;cursor:pointer}
+.gbtn:hover{border-color:var(--ink2)}
+.gbtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:14px}
+.chip{background:transparent;border:1px solid var(--line);border-radius:999px;
+      padding:4px 12px;font-size:.8rem;cursor:pointer;color:var(--ink2)}
+.chip:hover{color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip b{font-variant-numeric:tabular-nums;font-weight:400;opacity:.55;margin-inline-start:5px}
+/* ── جعبهٔ انتخاب‌ها ─────────────────────────────────────── */
+.picks{border:1px dashed var(--pick);border-radius:10px;padding:12px 14px;
+       margin:16px 0 4px;font-size:.86rem}
+.picks[hidden]{display:none}
+.picks h3{font-size:.9rem;margin-bottom:6px}
+.picks ol{margin:0 18px;padding:0}
+.picks li{line-height:2}
+.picks code{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;
+            font-size:.82rem;background:var(--chip);padding:1px 6px;border-radius:4px}
+
+/* ── کارت هر فونت ───────────────────────────────────────── */
+.grid{padding-bottom:70px}
+.f{border-top:1px solid var(--line);padding:24px 0}
+.f.dim{opacity:.4}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.no{color:var(--ink2);font-size:.78rem;font-variant-numeric:tabular-nums;min-width:2.2em}
+.fan{font-size:1.12rem;font-weight:700}
+.en{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;
+    font-size:.82rem;background:var(--chip);border:1px solid transparent;
+    padding:2px 8px;border-radius:5px;cursor:copy}
+.en:hover{border-color:var(--pick);color:var(--pick)}
+.cat{font-size:.74rem;color:var(--ink2);border:1px solid var(--line);
+     border-radius:999px;padding:1px 9px}
+.wt{font-size:.74rem;color:var(--ink2);font-variant-numeric:tabular-nums}
+.load{font-size:.72rem;color:var(--good)}
+.load.no2{color:var(--pick)}
+.star{margin-inline-start:auto;background:none;border:0;cursor:pointer;
+      font-size:1.15rem;line-height:1;color:var(--line)}
+.star:hover{color:var(--ink2)}
+.star.on{color:var(--pick)}
+
+/* نمونهٔ بزرگ: اینجاست که تفاوت شکل حرف‌ها دیده می‌شود */
+.spec{font-family:var(--ff);font-size:var(--sz);font-weight:var(--wt,400);line-height:1.45;
+      margin:16px 0 2px;word-break:break-word}
+/* نستعلیق و خطِ رقعه بلندند و به خطِ زیرشان می‌خورند — جا بیشتر */
+.f[data-cat="fa-calli"] .spec{line-height:2}
+.f[data-cat="fa-calli"] .para{line-height:2.4}
+[dir=ltr].spec,[dir=ltr].para,[dir=ltr].gly{text-align:left}
+.para{font-family:var(--ff);font-size:1.02rem;font-weight:var(--wt,400);line-height:1.95;
+      max-width:64ch;margin-top:8px;color:var(--ink)}
+.gly{font-family:var(--ff);font-size:1.6rem;line-height:1.7;color:var(--ink2);
+     margin-top:6px}
+.code{font-family:var(--ff),ui-monospace,monospace;direction:ltr;unicode-bidi:isolate;
+      text-align:left;font-size:.95rem;background:var(--chip);border-radius:8px;
+      padding:8px 11px;margin-top:10px;max-width:64ch}
+.warn{font-size:.78rem;color:var(--pick);margin-top:6px}
+/* ── حالت «مقایسهٔ فشرده» ───────────────────────────────────
+   همان یک عبارت، در همهٔ فونت‌ها، پشتِ سرِ هم. چشم تفاوت را
+   وقتی می‌بیند که فاصله‌ای بینشان نباشد.                     */
+.cmp .f{padding:9px 0;display:flex;align-items:center;gap:14px}
+.cmp .para,.cmp .gly,.cmp .code,.cmp .warn,.cmp .cat,.cmp .wt,.cmp .load,
+.cmp .note{display:none}
+.cmp .hd{flex:0 0 250px;gap:8px}
+.cmp .spec{margin:0;flex:1;font-size:calc(var(--sz) * .62);line-height:1.9;
+           white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.foot{border-top:1px solid var(--line);padding:18px 0 60px;color:var(--ink2);
+      font-size:.85rem;line-height:2}
+.foot b{color:var(--ink)}
+.toast{position:fixed;inset-inline-start:50%;bottom:26px;transform:translateX(50%);
+       background:var(--ink);color:var(--paper);padding:8px 18px;border-radius:999px;
+       font-size:.85rem;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+
+@media (max-width:640px){
+  .cmp .f{display:block} .cmp .hd{flex:none}
+  .cmp .spec{white-space:normal;overflow:visible}
+}
+</style>
+</head>
+
+<body>
+<header class="top"><div class="wrap">
+  <div class="ttl">
+    <h1>آزمایشگاه فونت</h1>
+    <em id="cnt">۶۵ فونت — همه محلی، بدون اینترنت</em>
+  </div>
+  <p class="lead">هر ردیف یک فونت است: <b>اسم فارسی</b>، اسم انگلیسی برای کپی، و یک
+    نمونهٔ درشت. دسته‌ها را از دکمه‌های زیر عوض کنید تا فونت‌های <b>هم‌شکل</b> کنار هم
+    نباشند. کنار هر فونت که خوشتان آمد ★ را بزنید؛ ته صفحه فهرستشان را می‌بینید و
+    فقط همان اسم را به من بگویید.</p>
+  <div class="bar">
+    <input id="q" class="fld" type="search" placeholder="جست‌وجوی اسم فونت…">
+    <input id="free" class="fld" type="text" placeholder="متن خودتان را اینجا بنویسید (اسم برند، تیتر…)">
+    <label for="sz">درشتی</label>
+    <input id="sz" type="range" min="22" max="92" step="2" value="44">
+    <button class="gbtn on" id="w4" data-w="400">نازک ۴۰۰</button>
+    <button class="gbtn" id="w7" data-w="700">ضخیم ۷۰۰</button>
+    <button class="gbtn" id="cmp">مقایسهٔ فشرده</button>
+    <button class="gbtn" id="thm">تیره / روشن</button>
+  </div>
+  <div class="chips" id="chips"></div>
+</div></header>
+<main class="wrap">
+  <div class="picks" id="picks" hidden>
+    <h3>★ فونت‌هایی که پسندیدید</h3>
+    <ol id="picklist"></ol>
+    <button class="gbtn" id="copyall" style="margin-top:8px">کپی همهٔ اسم‌ها</button>
+    <button class="gbtn" id="clearall" style="margin-top:8px">پاک کردن فهرست</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer class="wrap foot">
+  <p>همهٔ ۶۵ فونت <b>رایگان و متن‌باز</b>اند (گوگل‌فونت، فونت‌سورس، و مخزن‌های
+    فارسیِ رستی‌کردار) — پس برای سایت مشتری هیچ دردسر قانونی ندارند.</p>
+  <p>دفعهٔ بعد کافی است بگویید مثلاً «فونت <b>Estedad</b> را بگذار» یا «تیترها
+    <b>Lalezar</b>، متن <b>Vazirmatn</b>» — من همان را می‌نشانم.</p>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── دسته‌ها ─────────────────────────────────────────────── */
+const CATS = {
+  "fa-body":  "فارسی — بدنهٔ متن",
+  "fa-modern":"فارسی — مدرن و هندسی",
+  "fa-naskh": "فارسی — نسخ و کتابی",
+  "fa-calli": "فارسی — خوشنویسی",
+  "fa-kufi":  "فارسی — کوفی",
+  "fa-disp":  "فارسی — تیتر و پوستر",
+  "en-sans":  "لاتین — سانس",
+  "en-serif": "لاتین — سریف",
+  "en-disp":  "لاتین — تیتر",
+  "mono":     "مونواسپیس — کد",
+};
+
+/* [نام CSS, نام فارسی, دسته, خط, وزن‌ها, توضیح کوتاه] */
+const F = [
+/* فارسی — بدنهٔ متن */
+["Vazirmatn","وزیرمتن","fa-body","fa","400,700","استاندارد امروزِ وب فارسی؛ گرد، باز، بی‌دردسر"],
+["Estedad","استعداد","fa-body","fa","100–900","کمی باریک‌تر و رسمی‌تر از وزیرمتن؛ در متن جمع‌وجورتر"],
+["Shabnam","شبنم","fa-body","fa","400,700","نرم و دوستانه؛ دُم حرف‌ها کوتاه‌تر"],
+["Sahel","ساحل","fa-body","fa","400,700","پهن و درشت؛ برای چشمِ خسته راحت‌ترین"],
+["Samim","صمیم","fa-body","fa","400,700","بین وزیرمتن و شبنم؛ ساده و بی‌ادعا"],
+["Parastoo","پرستو","fa-body","fa","400,700","قدیمی‌تر و کمی رسمی؛ حسِ کتاب درسی"],
+["Tanha","تنها","fa-body","fa","400","باریک و کم‌جا؛ برای جدول و ستون‌های تنگ"],
+["Nahid","ناهید","fa-body","fa","400","کمی مورب و نرم؛ حسِ دست‌نویسِ مرتب"],
+["Gandom","گندم","fa-body","fa","400","دورِ حرف‌ها تیزتر؛ کمی خشک و اداری"],
+["IBM Plex Sans Arabic","آی‌بی‌ام پلکس","fa-body","fa","400,700","مهندسی و دقیق؛ برای پنل و داشبورد"],
+["Almarai","المرعی","fa-body","fa","400,700","ساده و بی‌رنگ‌ولعاب؛ کاملاً خبری"],
+/* فارسی — مدرن و هندسی */
+["Cairo","قاهره","fa-modern","fa","400,700","دایره‌ای و امروزی؛ بین فارسی و لاتین هماهنگ"],
+["Rubik","روبیک","fa-modern","fa","400,700","گوشه‌های گرد؛ حسِ اپلیکیشن موبایل"],
+["Changa","چنگا","fa-modern","fa","400,700","کشیده و بلند؛ تیترهای خبری"],
+["Lemonada","لموندا","fa-modern","fa","400,700","تُپل و بشاش؛ برای برندهای شاد"],
+["El Messiri","المسیری","fa-modern","fa","400,700","کمی کوفی، کمی مدرن؛ خیلی خاص"],
+["Baloo Bhaijaan 2","بالو","fa-modern","fa","400,700","کلفت و بازیگوش؛ کودک و شیرینی‌فروشی"],
+["Kufam","کوفام","fa-modern","fa","400,700","کوفیِ نرم‌شده؛ نصفِ راهِ تیتر و متن"],
+
+/* فارسی — نسخ و کتابی */
+["Amiri","امیری","fa-naskh","fa","400,700","نسخِ کلاسیکِ کتاب؛ ریز و پرکشش"],
+["Noto Naskh Arabic","نوتو نسخ","fa-naskh","fa","400,700","نسخِ تمیز و خوانا؛ برای متن بلند"],
+["Markazi Text","مرکزی","fa-naskh","fa","400,700","نسخِ باریک و بلند؛ روزنامه‌ای"],
+
+/* فارسی — خوشنویسی */
+["Aref Ruqaa","عارف رقعه","fa-calli","fa","400,700","خطِ رقعه؛ قلم‌مویی و رسمی"],
+["Gulzar","گلزار","fa-calli","fa","400","نستعلیقِ آرام؛ شاعرانه"],
+["Noto Nastaliq Urdu","نستعلیق","fa-calli","fa","400,700","نستعلیقِ کامل؛ حرف‌ها روی هم می‌نشینند"],
+["Mirza","میرزا","fa-calli","fa","400,700","نیمه‌خوشنویس؛ هم خوانا هم باکلاس"],
+["Katibeh","کتیبه","fa-calli","fa","400","کشیده و باریک؛ حسِ کتیبهٔ سنگی"],
+
+/* فارسی — کوفی */
+["Noto Kufi Arabic","نوتو کوفی","fa-kufi","fa","400,700","هندسی و صاف؛ لوگو و تیتر"],
+["Reem Kufi","ریم کوفی","fa-kufi","fa","400,700","کوفیِ مدرن؛ خطوطِ ضخیمِ یکنواخت"],
+["Qahiri","قاهری","fa-kufi","fa","400","کوفیِ خیلی تخت؛ پوسترِ گرافیکی"],
+
+/* فارسی — تیتر و پوستر */
+["Lalezar","لاله‌زار","fa-disp","fa","400","تیترِ درشتِ ایرانی؛ حسِ پوسترِ قدیم"],
+["Rakkas","رقاص","fa-disp","fa","400","شلوغ و پرجنب‌وجوش؛ فقط برای تیتر"],
+["Jomhuria","جمهوریه","fa-disp","fa","400","خیلی کلفت و کوتاه؛ سردرِ مغازه"],
+["Vibes","وایبز","fa-disp","fa","400","تزئینی با خط‌های نازک و ضخیم"],
+["Blaka","بلاکا","fa-disp","fa","400","سیاهِ توپُر؛ بیشتر شبیه نقش تا نوشته"],
+/* لاتین — سانس (ترندِ ۲۰۲۵/۲۰۲۶) */
+["Geist","گایست","en-sans","en","400,700","فونتِ ورسل؛ خیلی تمیز، محبوبِ سایت‌های نرم‌افزاری"],
+["Inter","اینتر","en-sans","en","400,700","پرکاربردترین فونتِ رابط کاربری در وب"],
+["Instrument Sans","اینسترومنت","en-sans","en","400,700","کمی باریک و کوبنده؛ ترندِ استارتاپی"],
+["Bricolage Grotesque","بریکولاژ","en-sans","en","400,700","کمی نامنظم و دست‌ساز؛ ضدِ حسِ ماشینی"],
+["Space Grotesk","اسپیس گروتسک","en-sans","en","400,700","فنی و کمی عجیب؛ حسِ فضایی"],
+["Plus Jakarta Sans","جاکارتا","en-sans","en","400,700","گرم و گرد؛ برای سایت شرکتی"],
+["Sora","سورا","en-sans","en","400,700","هندسی و پهن؛ تیترهای درشت"],
+["Outfit","اوتفیت","en-sans","en","400,700","دایره‌ای و مینیمال؛ برندهای مد"],
+["Manrope","مان‌روپ","en-sans","en","400,700","نیمه‌گرد، خیلی متعادل"],
+["DM Sans","دی‌ام سانس","en-sans","en","400,700","کوچک‌اندام و بی‌سر‌و‌صدا"],
+["Host Grotesk","هاست گروتسک","en-sans","en","400,700","تازه (۲۰۲۵)؛ کمی قدیمی‌نما"],
+["Funnel Display","فانل","en-sans","en","400,700","تیترِ فشرده؛ ترندِ ۲۰۲۵"],
+["Gabarito","گاباریتو","en-sans","en","400,700","کمی تُپل؛ لحنِ صمیمی"],
+["Onest","آنست","en-sans","en","400,700","خیلی خوانا در اندازهٔ ریز"],
+["Syne","ساین","en-sans","en","400,700","عرض‌های نامساوی؛ گالری و هنری"],
+
+/* لاتین — سریف */
+["Instrument Serif","اینسترومنت سریف","en-serif","en","400","سریفِ باریک و شکیل؛ تیترِ مجله"],
+["Fraunces","فرانسز","en-serif","en","400,700","سریفِ نرم و کمی عجیب؛ ترندِ برندینگ"],
+["Playfair Display","پلی‌فر","en-serif","en","400,700","کنتراستِ زیاد؛ لوکس و کلاسیک"],
+["Newsreader","نیوزریدر","en-serif","en","400,700","برای متنِ بلندِ خواندنی"],
+["Bodoni Moda","بودونی","en-serif","en","400,700","خیلی کنتراست‌دار؛ حسِ ووگ"],
+
+/* لاتین — تیتر */
+["Anton","آنتون","en-disp","en","400","کلفت و فشرده؛ تیترِ بنر"],
+["Archivo Black","آرکیوو بلک","en-disp","en","400","سیاهِ سنگین و پهن"],
+["Boldonse","بولدونس","en-disp","en","400","تازه (۲۰۲۵)؛ عجیب و به‌یادماندنی"],
+["Doto","دوتو","en-disp","en","400,700","از نقطه ساخته شده؛ حسِ صفحهٔ LED"],
+
+/* مونواسپیس — کد */
+["JetBrains Mono","جت‌برینز مونو","mono","en","400,700","محبوب‌ترین فونتِ کدنویسی"],
+["Geist Mono","گایست مونو","mono","en","400,700","مونوی ورسل؛ خیلی تمیز"],
+["IBM Plex Mono","پلکس مونو","mono","en","400,700","کمی تایپ‌رایتری"],
+["Space Mono","اسپیس مونو","mono","en","400,700","عجیب و گرافیکی"],
+["Martian Mono","مارشن مونو","mono","en","400,700","پهن و خیلی خوانا"],
+["Fira Code","فایرا کد","mono","en","400,700","با علامت‌های ترکیبی (=>, !==)"],
+["Vazir Code","وزیر کد","mono","fa","400","مونوی فارسی؛ کد + فارسی با هم"],
+];
+/* ── متن‌های نمونه ───────────────────────────────────────── */
+const BIG_FA  = "طراحی سایت با سلیقه";
+const BIG_EN  = "Handgloves & Rhythm";
+const PARA_FA = "این چند خط نمونه است تا ببینید فونت وقتی پشتِ هم می‌آید چطور خوانده " +
+                "می‌شود؛ عددها هم مهم‌اند: ۱۲۳۴۵۶۷۸۹۰ و قیمت ۲٫۵۰۰٫۰۰۰ تومان.";
+const PARA_EN = "A paragraph to judge the face in running text: the quick brown fox " +
+                "jumps over the lazy dog, 0123456789, $1,250.00.";
+const GLY_FA  = "گ چ پ ژ ک ی ه أ ؤ ء ۰۱۲۳۴۵۶۷۸۹ ؟ ٪ «»";
+const GLY_EN  = "a e g R Q k y 1 l I 0 O @ & ? !";
+const CODE    = "if (score >= 80) { publish(page); }  // 0O1lI";
+const FA = n => String(n).replace(/[0-9]/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const HAS_FA = /[؀-ۿ]/;
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+
+const $ = s => document.querySelector(s);
+const grid = $("#grid"), free = $("#free"), toast = $("#toast");
+let picks = JSON.parse(localStorage.getItem("fontlab-picks") || "[]");
+let cat = "all", q = "", onlyPicks = false;
+
+/* ── یک کارت ─────────────────────────────────────────────── */
+function card(f, i) {
+  const [css, fa, c, scr, w, note] = f;
+  const rtl = scr === "fa";
+  const custom = free.value.trim();
+  const big = custom || (rtl ? BIG_FA : BIG_EN);
+  const bigRtl = HAS_FA.test(big);
+  const miss = !rtl && bigRtl;                 /* فونت لاتین، متنِ فارسی */
+  const starred = picks.includes(css);
+  return `<article class="f${miss ? " dim" : ""}" data-cat="${c}" style="--ff:'${css}'">
+  <div class="hd">
+    <span class="no">${FA(String(i + 1).padStart(2, "0"))}</span>
+    <span class="fan">${fa}</span>
+    <span class="en" data-copy="${css}" title="برای کپی کلیک کنید">${css}</span>
+    <span class="cat">${CATS[c]}</span>
+    <span class="wt">وزن ${FA(w)}</span>
+    <span class="load" data-n="${css}" data-s="${scr}">…</span>
+    <button class="star${starred ? " on" : ""}" data-star="${css}"
+            title="این را می‌پسندم">${starred ? "★" : "☆"}</button>
+  </div>
+  <div class="spec" dir="${bigRtl ? "rtl" : "ltr"}">${esc(big)}</div>
+  ${miss ? '<p class="warn">این فونت حرفِ فارسی ندارد — چیزی که می‌بینید فونتِ پیش‌فرضِ ویندوز است.</p>' : ""}
+  <p class="note" style="font-size:.82rem;color:var(--ink2)">${note}</p>
+  ${c === "mono" ? `<div class="code">${esc(CODE)}</div>` : ""}
+  <p class="para" dir="${rtl ? "rtl" : "ltr"}">${rtl ? PARA_FA : PARA_EN}</p>
+  <div class="gly" dir="${rtl ? "rtl" : "ltr"}">${rtl ? GLY_FA : GLY_EN}</div>
+</article>`;
+}
+/* ── ساختنِ فهرست و فیلترها ──────────────────────────────── */
+function visible() {
+  return F.filter(f =>
+    (cat === "all" || f[2] === cat) &&
+    (!onlyPicks || picks.includes(f[0])) &&
+    (!q || (f[0] + " " + f[1] + " " + f[5]).toLowerCase().includes(q)));
+}
+
+function render() {
+  const list = visible();
+  grid.innerHTML = list.map(card).join("") ||
+    '<p style="padding:40px 0;color:var(--ink2)">چیزی پیدا نشد.</p>';
+  $("#cnt").textContent = FA(list.length) + " فونت از " + FA(F.length) +
+    " — همه محلی، بدون اینترنت";
+  drawPicks();
+  markLoaded();
+}
+
+function chips() {
+  const counts = {};
+  F.forEach(f => counts[f[2]] = (counts[f[2]] || 0) + 1);
+  const items = [["all", "همه", F.length]]
+    .concat(Object.keys(CATS).map(k => [k, CATS[k], counts[k] || 0]));
+  $("#chips").innerHTML = items.map(([k, t, n]) =>
+    `<button class="chip${cat === k && !onlyPicks ? " on" : ""}" data-cat="${k}">${t}<b>${FA(n)}</b></button>`
+  ).join("") +
+    `<button class="chip${onlyPicks ? " on" : ""}" data-cat="__picks">★ انتخاب‌های من<b>${FA(picks.length)}</b></button>`;
+}
+
+function drawPicks() {
+  const box = $("#picks");
+  box.hidden = picks.length === 0;
+  $("#picklist").innerHTML = picks.map(p => {
+    const f = F.find(x => x[0] === p) || [p, p, "", "", "", ""];
+    return `<li>${f[1]} — <code>${f[0]}</code> <span style="color:var(--ink2)">(${CATS[f[2]] || ""})</span></li>`;
+  }).join("");
+}
+
+/* بارگذاری واقعی هر فونت را می‌سنجد تا هیچ فونتی بی‌صدا جایگزین نشود */
+async function markLoaded() {
+  const els = [...document.querySelectorAll(".load")];
+  await Promise.all(els.map(el =>
+    document.fonts.load(`16px "${el.dataset.n}"`,
+      el.dataset.s === "fa" ? "آب" : "Ab").catch(() => {})));
+  els.forEach(el => {
+    const ok = document.fonts.check(`16px "${el.dataset.n}"`,
+      el.dataset.s === "fa" ? "آ" : "A");
+    el.textContent = ok ? "✓ آمد" : "× نیامد";
+    el.classList.toggle("no2", !ok);
+  });
+}
+/* ── تعامل ──────────────────────────────────────────────── */
+let tm;
+function say(msg) {
+  toast.textContent = msg; toast.classList.add("on");
+  clearTimeout(tm); tm = setTimeout(() => toast.classList.remove("on"), 1400);
+}
+
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]"); if (!b) return;
+  if (b.dataset.cat === "__picks") { onlyPicks = !onlyPicks; }
+  else { cat = b.dataset.cat; onlyPicks = false; }
+  chips(); render();
+});
+
+grid.addEventListener("click", e => {
+  const cp = e.target.closest("[data-copy]");
+  if (cp) {
+    navigator.clipboard.writeText(cp.dataset.copy)
+      .then(() => say("کپی شد: " + cp.dataset.copy))
+      .catch(() => say("کپی نشد — دستی بردارید"));
+    return;
+  }
+  const st = e.target.closest("[data-star]");
+  if (st) {
+    const n = st.dataset.star;
+    picks = picks.includes(n) ? picks.filter(x => x !== n) : picks.concat(n);
+    localStorage.setItem("fontlab-picks", JSON.stringify(picks));
+    st.classList.toggle("on"); st.textContent = st.classList.contains("on") ? "★" : "☆";
+    chips(); drawPicks();
+    if (onlyPicks) render();
+  }
+});
+
+$("#copyall").addEventListener("click", () => {
+  const txt = picks.map(p => (F.find(x => x[0] === p) || [p, p])[1] + " (" + p + ")").join("، ");
+  navigator.clipboard.writeText(txt).then(() => say("فهرست کپی شد")).catch(() => say("کپی نشد"));
+});
+$("#clearall").addEventListener("click", () => {
+  picks = []; localStorage.removeItem("fontlab-picks"); onlyPicks = false;
+  chips(); render(); say("فهرست پاک شد");
+});
+
+$("#q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
+let ft; free.addEventListener("input", () => { clearTimeout(ft); ft = setTimeout(render, 220); });
+$("#sz").addEventListener("input", e =>
+  document.documentElement.style.setProperty("--sz", e.target.value + "px"));
+
+[["#w4", 400], ["#w7", 700]].forEach(([sel, w]) =>
+  $(sel).addEventListener("click", () => {
+    document.documentElement.style.setProperty("--wt", w);
+    $("#w4").classList.toggle("on", w === 400);
+    $("#w7").classList.toggle("on", w === 700);
+  }));
+
+$("#cmp").addEventListener("click", e => {
+  grid.classList.toggle("cmp"); e.target.classList.toggle("on");
+});
+$("#thm").addEventListener("click", () => {
+  const d = document.documentElement.dataset.theme === "dark";
+  document.documentElement.dataset.theme = d ? "light" : "dark";
+  localStorage.setItem("fontlab-theme", d ? "light" : "dark");
+});
+document.documentElement.dataset.theme = localStorage.getItem("fontlab-theme") || "light";
+
+chips(); render();
+</script>
+</body>
+</html>
